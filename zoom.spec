@@ -1,12 +1,14 @@
 %define _enable_debug_packages %{nil}
 %define debug_package          %{nil}
 %global _build_id_links alldebug
-%bcond_without bundled_qt5
-%global bundled_qt_version 5.15.18
+%bcond_without bundled_qt
+%global bundled_qt_version 6.8.6
+%bcond_without bundled_cef
+%global bundled_cef_version 140.1.20
 
 Summary: Video and Web Conferencing Service Client
 Name: zoom
-Version: 6.5.11.4015
+Version: 7.0.0.1666
 Release: 1
 URL: https://www.zoom.us/
 Source0: https://zoom.us/client/%{version}/zoom_x86_64.tar.xz#/zoom-%{version}.x86_64.tar.xz
@@ -27,32 +29,46 @@ Requires: libmpg123.so.0()(64bit)
 Requires: libsqlite3.so.0()(64bit)
 Requires: libvulkan.so.1()(64bit)
 Requires: procps-ng
-Provides: bundled(cef) = 130.1.15
+%if %{with bundled_cef}
+Provides: bundled(cef) = %{bundled_cef_version}
+%else
+Requires: cef(abi) >= %{bundled_cef_version}
+Requires: cef%{_isa}
+%endif
 Provides: bundled(libavcodec) = 5.1.3
 Provides: bundled(libavformat) = 5.1.3
 Provides: bundled(libavutil) = 5.1.3
-Provides: bundled(libicu) = 56.1
+Provides: bundled(libicu) = 73.2
 Provides: bundled(libswresample) = 5.1.3
 Provides: bundled(openvino)
-%if %{with bundled_qt5}
-Provides: bundled(qt5-qtbase) = %{bundled_qt_version}
-Provides: bundled(qt5-qtbase-gui) = %{bundled_qt_version}
-Provides: bundled(qt5-qtdeclarative) = %{bundled_qt_version}
-Provides: bundled(qt5-qtgraphicaleffects) = %{bundled_qt_version}
-Provides: bundled(qt5-qtimageformats) = %{bundled_qt_version}
-Provides: bundled(qt5-qtquickcontrols) = %{bundled_qt_version}
-Provides: bundled(qt5-qtquickcontrols2) = %{bundled_qt_version}
-Provides: bundled(qt5-qtscript) = %{bundled_qt_version}
-Provides: bundled(qt5-qtsvg) = %{bundled_qt_version}
-Provides: bundled(qt5-qtwayland) = %{bundled_qt_version}
-Provides: bundled(qt5-qtx11extras) = %{bundled_qt_version}
-Provides: bundled(qt5-qtxmlpatterns) = %{bundled_qt_version}
-Provides: bundled(quazip-qt5) = 0.9.1
+%if %{with bundled_qt}
+Provides: bundled(qt6-qt5compat) =  %{bundled_qt_version}
+Provides: bundled(qt6-qtbase) =  %{bundled_qt_version}
+Provides: bundled(qt6-qtbase-gui) =  %{bundled_qt_version}
+Provides: bundled(qt6-qtdeclarative) =  %{bundled_qt_version}
+Provides: bundled(qt6-qtshadertools) =  %{bundled_qt_version}
+Provides: bundled(qt6-qtsvg) =  %{bundled_qt_version}
+Provides: bundled(qt6-qtwayland) =  %{bundled_qt_version}
+Provides: bundled(quazip-qt6) = 1.5.0
 
-# Qt5 cannot be unbundled as the application doesn't work with Fedora Qt5
-%global __requires_exclude ^lib\(\(avcodec\|avformat\|avutil\|cef\|ffmpeg\|swresample\)\\.so\|\(icu\(data\|i18n\|uc\)\|Qt5\(3D\(Animation\|Core\|Input\|Logic\|Quick\(Scene2D\)\?\|Render\)\|Bodymovin\|Concurrent\|Core\|DBus\|Egl\(FSDeviceIntegration\|FsKmsSupport\)\|Gamepad\|Gui\|Location\|Multimedia\(Quick_p\|Widgets\)\?\|Network\|OpenGL\|Positioning\(Quick\)\?\|PrintSupport\|Qml\|QmlModels\|QmlWorkerScript\|Quick\(Controls2\|Particles\|Shapes\|Templates2\|Widgets\)\?\|RemoteObjects\|Sensors\|Script\|Sql\|Svg\|Wayland\(Client\|Compositor\)\|WebChannel\|WebEngine\(Core\|Widgets\)\?\|WebKit\(Widgets\)\?\|Widgets\|X11Extras\|XcbQpa\|Xml\|XmlPatterns\)\)\\.so\\.5\).*$
-%else
-%global __requires_exclude ^lib\(\(avcodec\|avformat\|avutil\|cef\|ffmpeg\|swresample\)\\.so\|icu\(data\|i18n\|uc\)\)
+# Qt cannot be unbundled as the application doesn't work with Fedora Qt
+%global __requires_exclude ^lib\(\(avcodec|avformat|avutil|cef|ffmpeg|swresample\)\\.so|icu\(data|i18n|uc\)\)
+%global __requires_exclude %__requires_exclude|^libQt6\(
+%global __requires_exclude %__requires_exclude|Bodymovin
+%global __requires_exclude %__requires_exclude|Core\(5Compat\)\?
+%global __requires_exclude %__requires_exclude|DBus
+%global __requires_exclude %__requires_exclude|EglFSDeviceIntegration|EglFsKms\(Gbm\)\?Support
+%global __requires_exclude %__requires_exclude|Gui
+%global __requires_exclude %__requires_exclude|Labs\(Animation|FolderListModel|Platform|QmlModels|Settings|SharedImage|WavefrontMesh\)
+%global __requires_exclude %__requires_exclude|Network
+%global __requires_exclude %__requires_exclude|OpenGL
+%global __requires_exclude %__requires_exclude|Qml\(Core|LocalStorage|Meta|Models|Network|WorkerScript|XmlListModel\)\?
+%global __requires_exclude %__requires_exclude|Quick\(Controls2\(Basic\(StyleImpl\)\?|FluentWinUI3\(StyleImpl\)\?|Fusion\(StyleImpl\)\?|Imagine\(StyleImpl\)\?|Impl|Material\(StyleImpl\)\?|Universal\(StyleImpl\)\?\)\?|Dialogs2\(QuickImpl|Utils\)\?|Effects|Layouts|Particles|Shapes|Templates2|Test|VectorImage|Widgets\)\?
+%global __requires_exclude %__requires_exclude|ShaderTools|Sql|Svg
+%global __requires_exclude %__requires_exclude|Test
+%global __requires_exclude %__requires_exclude|WaylandClient|WaylandEglClientHwIntegration|Widgets|WlShellIntegration
+%global __requires_exclude %__requires_exclude|XcbQpa|Xml
+%global __requires_exclude %__requires_exclude|\)\\.so\\.6
 %endif
 %global __provides_exclude_from ^%{_libdir}/zoom
 
@@ -87,16 +103,19 @@ chmod +x \
 
 for f in \
   aomhost \
+  cpthost \
   zo{om,pen} \
   libaomagent.so \
   libdvf.so \
-  Qt/lib/libicu{data,i18n,uc}.so.56 \
+  Qt/lib/libicu{data,i18n,uc}.so.73 \
+  Qt/plugins/platforminputcontexts/libfcitx5platforminputcontextplugin.so \
   libquazip.so \
+  ZoomClips \
   ZoomLauncher \
   ZoomWebviewHost \
 ; do chrpath -d $f ; done
 rm -r \
-%if ! %{with bundled_qt5}
+%if ! %{with bundled_qt}
   Qt \
   libquazip.so \
   qt.conf \
@@ -107,7 +126,12 @@ rm -r \
   libOpenCL.so.1 \
   getbssid.sh \
 
-%if %{with bundled_qt5}
+%if ! %{with bundled_cef}
+rm -r cef
+ln -s ../cef
+%endif
+
+%if %{with bundled_qt}
 crudini --set qt.conf Paths Prefix %{_libdir}/zoom/Qt
 %endif
 
@@ -126,8 +150,10 @@ install -Dpm644 %{S:3} %{buildroot}%{_datadir}/mime/packages/zoom.xml
 ln -s ../%{_lib}/zoom/ZoomLauncher %{buildroot}%{_bindir}/zoom
 ln -s ../libmpg123.so.0 %{buildroot}%{_libdir}/zoom/libmpg123.so
 ln -s ../../bin/true %{buildroot}%{_libdir}/zoom/getbssid.sh
+%if %{with bundled_cef}
 ln -s ../../libsqlite3.so.0 %{buildroot}%{_libdir}/zoom/cef/libsqlite3.so.0
 ln -s ../../libvulkan.so.1 %{buildroot}%{_libdir}/zoom/cef/libvulkan.so.1
+%endif
 
 %files
 %{_bindir}/zoom
@@ -137,6 +163,7 @@ ln -s ../../libvulkan.so.1 %{buildroot}%{_libdir}/zoom/cef/libvulkan.so.1
 %dir %{_libdir}/zoom
 %{_libdir}/zoom/aomhost
 %{_libdir}/zoom/calendar
+%if %{with bundled_cef}
 %dir %{_libdir}/zoom/cef
 %attr(4755,root,root) %{_libdir}/zoom/cef/chrome_sandbox
 %{_libdir}/zoom/cef/chrome_*_percent.pak
@@ -152,6 +179,10 @@ ln -s ../../libvulkan.so.1 %{buildroot}%{_libdir}/zoom/cef/libvulkan.so.1
 %{_libdir}/zoom/cef/resources.pak
 %{_libdir}/zoom/cef/v8_context_snapshot.bin
 %{_libdir}/zoom/cef/vk_swiftshader_icd.json
+%else
+%{_libdir}/zoom/cef
+%endif
+%{_libdir}/zoom/cpthost
 %{_libdir}/zoom/diagnostic/diagnostic.zip
 %{_libdir}/zoom/email
 %{_libdir}/zoom/Embedded.properties
@@ -173,13 +204,15 @@ ln -s ../../libvulkan.so.1 %{buildroot}%{_libdir}/zoom/cef/libvulkan.so.1
 %{_libdir}/zoom/sip
 %{_libdir}/zoom/timezones
 %{_libdir}/zoom/translations
+%{_libdir}/zoom/unifywebview_config.zip
 %{_libdir}/zoom/version.txt
 %{_libdir}/zoom/zoom
+%{_libdir}/zoom/ZoomClips
 %{_libdir}/zoom/ZoomLauncher
 %{_libdir}/zoom/ZoomWebviewHost
 %{_libdir}/zoom/zopen
 %{_libdir}/zoom/*.pcm
-%if %{with bundled_qt5}
+%if %{with bundled_qt}
 %{_libdir}/zoom/Qt
 %{_libdir}/zoom/libquazip.so
 %{_libdir}/zoom/qt.conf
@@ -190,6 +223,10 @@ ln -s ../../libvulkan.so.1 %{buildroot}%{_libdir}/zoom/cef/libvulkan.so.1
 %{_datadir}/applications/Zoom-v4l2convert.desktop
 
 %changelog
+* Mon Mar 30 2026 Dominik Mierzejewski <dominik@greysector.net> - 7.0.0.1666-1
+- update to 7.0.0 (1666)
+- support unbundling cef
+
 * Wed Aug 27 2025 Dominik Mierzejewski <dominik@greysector.net> - 6.5.11.4015-1
 - update to 6.5.11 (4015)
 
