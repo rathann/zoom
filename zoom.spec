@@ -8,7 +8,7 @@
 
 Summary: Video and Web Conferencing Service Client
 Name: zoom
-Version: 7.0.0.1666
+Version: 7.1.0.3715
 Release: 1
 URL: https://www.zoom.us/
 Source0: https://zoom.us/client/%{version}/zoom_x86_64.tar.xz#/zoom-%{version}.x86_64.tar.xz
@@ -25,6 +25,7 @@ BuildRequires: desktop-file-utils
 Requires: %{_bindir}/pacmd
 Requires: %{_bindir}/pactl
 Requires: hicolor-icon-theme
+Recommends: libKF6GlobalAccel.so.6()(64bit)
 Requires: libmpg123.so.0()(64bit)
 Requires: libsqlite3.so.0()(64bit)
 Requires: libvulkan.so.1()(64bit)
@@ -35,11 +36,12 @@ Provides: bundled(cef) = %{bundled_cef_version}
 Requires: cef(abi) >= %{bundled_cef_version}
 Requires: cef%{_isa}
 %endif
-Provides: bundled(libavcodec) = 5.1.3
-Provides: bundled(libavformat) = 5.1.3
-Provides: bundled(libavutil) = 5.1.3
+Provides: bundled(libavcodec) = 7.1
+Provides: bundled(libavformat) = 7.1
+Provides: bundled(libavutil) = 7.1
 Provides: bundled(libicu) = 73.2
-Provides: bundled(libswresample) = 5.1.3
+Provides: bundled(libswresample) = 7.1
+Provides: bundled(libswscale) = 7.1
 Provides: bundled(openvino)
 %if %{with bundled_qt}
 Provides: bundled(qt6-qt5compat) =  %{bundled_qt_version}
@@ -52,7 +54,7 @@ Provides: bundled(qt6-qtwayland) =  %{bundled_qt_version}
 Provides: bundled(quazip-qt6) = 1.5.0
 
 # Qt cannot be unbundled as the application doesn't work with Fedora Qt
-%global __requires_exclude ^lib\(\(avcodec|avformat|avutil|cef|ffmpeg|swresample\)\\.so|icu\(data|i18n|uc\)\)
+%global __requires_exclude ^lib\(\(avcodec|avformat|avutil|cef|ffmpeg|swresample|swscale\)\\.so|icu\(data|i18n|uc\)\)
 %global __requires_exclude %__requires_exclude|^libQt6\(
 %global __requires_exclude %__requires_exclude|Bodymovin
 %global __requires_exclude %__requires_exclude|Core\(5Compat\)\?
@@ -122,6 +124,7 @@ rm -r \
 %endif
   cef/libsqlite3.so.0 \
   cef/libvulkan.so.1 \
+  libKF6GlobalAccel.so.6 \
   libmpg123.so \
   libOpenCL.so.1 \
   getbssid.sh \
@@ -183,6 +186,7 @@ ln -s ../../libvulkan.so.1 %{buildroot}%{_libdir}/zoom/cef/libvulkan.so.1
 %{_libdir}/zoom/cef
 %endif
 %{_libdir}/zoom/cpthost
+%dir %{_libdir}/zoom/diagnostic
 %{_libdir}/zoom/diagnostic/diagnostic.zip
 %{_libdir}/zoom/email
 %{_libdir}/zoom/Embedded.properties
@@ -191,15 +195,18 @@ ln -s ../../libvulkan.so.1 %{buildroot}%{_libdir}/zoom/cef/libvulkan.so.1
 %{_libdir}/zoom/js
 %{_libdir}/zoom/json
 %{_libdir}/zoom/libaomagent.so
-%{_libdir}/zoom/libavcodec.so.59
-%{_libdir}/zoom/libavformat.so.59
-%{_libdir}/zoom/libavutil.so.57
-%{_libdir}/zoom/libswresample.so.4
+%{_libdir}/zoom/libavcodec.so.61
+%{_libdir}/zoom/libavformat.so.61
+%{_libdir}/zoom/libavutil.so.59
+%{_libdir}/zoom/libswresample.so.5
+%{_libdir}/zoom/libswscale.so.8
 %{_libdir}/zoom/libclDNN64.so
 %{_libdir}/zoom/libcml.so
 %{_libdir}/zoom/libdvf.so
 %{_libdir}/zoom/libmkldnn.so
 %{_libdir}/zoom/libmpg123.so
+%dir %{_libdir}/zoom/new_home_page
+%{_libdir}/zoom/new_home_page/new_home_page.zip
 %{_libdir}/zoom/ringtone
 %{_libdir}/zoom/sip
 %{_libdir}/zoom/timezones
@@ -223,6 +230,9 @@ ln -s ../../libvulkan.so.1 %{buildroot}%{_libdir}/zoom/cef/libvulkan.so.1
 %{_datadir}/applications/Zoom-v4l2convert.desktop
 
 %changelog
+* Thu Jul 16 2026 Dominik Mierzejewski <dominik@greysector.net> - 7.1.0.3715-1
+- update to 7.1.0 (3715)
+
 * Mon Mar 30 2026 Dominik Mierzejewski <dominik@greysector.net> - 7.0.0.1666-1
 - update to 7.0.0 (1666)
 - support unbundling cef
