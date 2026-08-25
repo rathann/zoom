@@ -2,13 +2,13 @@
 %define debug_package          %{nil}
 %global _build_id_links alldebug
 %bcond_without bundled_qt
-%global bundled_qt_version 6.8.6
+%global bundled_qt_version 6.8.8
 %bcond_without bundled_cef
-%global bundled_cef_version 140.1.20
+%global bundled_cef_version 146.0.1
 
 Summary: Video and Web Conferencing Service Client
 Name: zoom
-Version: 7.1.0.3715
+Version: 7.1.5.4332
 Release: 1
 URL: https://www.zoom.us/
 Source0: https://zoom.us/client/%{version}/zoom_x86_64.tar.xz#/zoom-%{version}.x86_64.tar.xz
@@ -230,6 +230,10 @@ ln -s ../../libvulkan.so.1 %{buildroot}%{_libdir}/zoom/cef/libvulkan.so.1
 %{_datadir}/applications/Zoom-v4l2convert.desktop
 
 %changelog
+* Tue Aug 25 2026 Dominik Mierzejewski <dominik@greysector.net> - 7.1.5.4332-1
+- update to 7.1.5 (4332)
+- update bundled components versions
+
 * Thu Jul 16 2026 Dominik Mierzejewski <dominik@greysector.net> - 7.1.0.3715-1
 - update to 7.1.0 (3715)
 
