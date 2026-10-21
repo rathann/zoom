@@ -8,7 +8,7 @@
 
 Summary: Video and Web Conferencing Service Client
 Name: zoom
-Version: 7.1.5.4332
+Version: 7.2.1.5760
 Release: 1
 URL: https://www.zoom.us/
 Source0: https://zoom.us/client/%{version}/zoom_x86_64.tar.xz#/zoom-%{version}.x86_64.tar.xz
@@ -230,6 +230,9 @@ ln -s ../../libvulkan.so.1 %{buildroot}%{_libdir}/zoom/cef/libvulkan.so.1
 %{_datadir}/applications/Zoom-v4l2convert.desktop
 
 %changelog
+* Wed Oct 21 2026 Dominik Mierzejewski <dominik@greysector.net> - 7.2.1.5760-1
+- update to 7.2.1 (5760)
+
 * Tue Aug 25 2026 Dominik Mierzejewski <dominik@greysector.net> - 7.1.5.4332-1
 - update to 7.1.5 (4332)
 - update bundled components versions
