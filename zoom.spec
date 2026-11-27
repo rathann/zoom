@@ -2,13 +2,13 @@
 %define debug_package          %{nil}
 %global _build_id_links alldebug
 %bcond_without bundled_qt
-%global bundled_qt_version 6.8.8
+%global bundled_qt_version 6.8.9
 %bcond_without bundled_cef
-%global bundled_cef_version 146.0.1
+%global bundled_cef_version 150.0.22
 
 Summary: Video and Web Conferencing Service Client
 Name: zoom
-Version: 7.2.1.5760
+Version: 7.2.5.6661
 Release: 1
 URL: https://www.zoom.us/
 Source0: https://zoom.us/client/%{version}/zoom_x86_64.tar.xz#/zoom-%{version}.x86_64.tar.xz
@@ -54,7 +54,7 @@ Provides: bundled(qt6-qtwayland) =  %{bundled_qt_version}
 Provides: bundled(quazip-qt6) = 1.5.0
 
 # Qt cannot be unbundled as the application doesn't work with Fedora Qt
-%global __requires_exclude ^lib\(\(avcodec|avformat|avutil|cef|ffmpeg|swresample|swscale\)\\.so|icu\(data|i18n|uc\)\)
+%global __requires_exclude ^lib\(\(avcodec|avformat|avutil|cef|ffmpeg|offline_audio|swresample|swscale\)\\.so|icu\(data|i18n|uc\)\)
 %global __requires_exclude %__requires_exclude|^libQt6\(
 %global __requires_exclude %__requires_exclude|Bodymovin
 %global __requires_exclude %__requires_exclude|Core\(5Compat\)\?
@@ -186,6 +186,7 @@ ln -s ../../libvulkan.so.1 %{buildroot}%{_libdir}/zoom/cef/libvulkan.so.1
 %{_libdir}/zoom/cef
 %endif
 %{_libdir}/zoom/cpthost
+%{_libdir}/zoom/crashpad_handler
 %dir %{_libdir}/zoom/diagnostic
 %{_libdir}/zoom/diagnostic/diagnostic.zip
 %{_libdir}/zoom/email
@@ -205,8 +206,12 @@ ln -s ../../libvulkan.so.1 %{buildroot}%{_libdir}/zoom/cef/libvulkan.so.1
 %{_libdir}/zoom/libdvf.so
 %{_libdir}/zoom/libmkldnn.so
 %{_libdir}/zoom/libmpg123.so
+%{_libdir}/zoom/liboffline_audio.so
+%{_libdir}/zoom/minidump_processor
 %dir %{_libdir}/zoom/new_home_page
 %{_libdir}/zoom/new_home_page/new_home_page.zip
+%dir %{_libdir}/zoom/ossl-modules
+%{_libdir}/zoom/ossl-modules/fips.so
 %{_libdir}/zoom/ringtone
 %{_libdir}/zoom/sip
 %{_libdir}/zoom/timezones
@@ -230,6 +235,10 @@ ln -s ../../libvulkan.so.1 %{buildroot}%{_libdir}/zoom/cef/libvulkan.so.1
 %{_datadir}/applications/Zoom-v4l2convert.desktop
 
 %changelog
+* Fri Nov 27 2026 Dominik Mierzejewski <dominik@greysector.net> - 7.2.5.6661-1
+- update to 7.2.5 (6661)
+- update bundled components versions
+
 * Wed Oct 21 2026 Dominik Mierzejewski <dominik@greysector.net> - 7.2.1.5760-1
 - update to 7.2.1 (5760)
 
